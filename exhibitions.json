@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-24",
+  "updatedAt": "2026-10-26",
   "museums": [
     {
       "id": "kyohaku",
@@ -633,6 +633,15 @@
       "end": "2026-11-15",
       "url": "https://www.shigamuseum.jp/exhibitions/14631/",
       "verifiedAt": "2026-09-15"
+    },
+    {
+      "id": "15b569ecfd944e7a",
+      "museumId": "shiga",
+      "title": "第80回滋賀県美術展覧会",
+      "start": "2026-12-09",
+      "end": "2026-12-16",
+      "url": "https://www.shigamuseum.jp/exhibitions/14900/",
+      "verifiedAt": "2026-10-26"
     }
   ],
   "note": "公式確認済みの一部の特別展・企画展。網羅一覧ではありません。"
