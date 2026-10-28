@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-26",
+  "updatedAt": "2026-10-28",
   "museums": [
     {
       "id": "kyohaku",
@@ -246,24 +246,6 @@
       "end": "2026-11-03",
       "url": "https://www.nmao.go.jp/exhibition/current_exhibition/",
       "verifiedAt": "2026-09-02"
-    },
-    {
-      "id": "3b2b2b1608a44107",
-      "museumId": "nakka",
-      "title": "スイス絵画の異才 カール・ヴァルザー",
-      "start": "2026-07-04",
-      "end": "2026-09-27",
-      "url": "https://nakka-art.jp/exhibition-post/karlwalser-2026/",
-      "verifiedAt": "2026-09-14"
-    },
-    {
-      "id": "a39ac0af10e95713",
-      "museumId": "nakka",
-      "title": "フェルメール《真珠の耳飾りの少女》展 17世紀オランダ絵画の名品、奇跡の再来日",
-      "start": "2026-08-21",
-      "end": "2026-09-27",
-      "url": "https://nakka-art.jp/exhibition-post/vermeer2026/",
-      "verifiedAt": "2026-09-14"
     },
     {
       "id": "826d083b3793c866",
