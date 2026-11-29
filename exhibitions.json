@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-30",
+  "updatedAt": "2026-11-29",
   "museums": [
     {
       "id": "kyohaku",
@@ -349,11 +349,11 @@
     {
       "id": "c3cc5722e7956d9d",
       "museumId": "bunpaku",
-      "title": "令和6年能登半島地震復興祈念 不滅の力 永井豪 -永井豪記念館リバイバル-",
+      "title": "令和6年能登半島地震復興祈念不滅の力 永井豪 -永井豪記念館リバイバル-",
       "start": "2026-11-28",
       "end": "2027-01-11",
       "url": "https://www.bunpaku.or.jp/exhi_special_post/20261128-20270111/",
-      "verifiedAt": "2026-10-01"
+      "verifiedAt": "2026-11-29"
     },
     {
       "id": "d68b7d04abf1f510",
