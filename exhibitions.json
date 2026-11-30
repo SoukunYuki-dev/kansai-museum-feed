@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "museums": [
     {
       "id": "kyohaku",
@@ -363,6 +363,15 @@
       "end": "2027-02-07",
       "url": "https://www.bunpaku.or.jp/exhi_special_post/20261205-20270207/",
       "verifiedAt": "2026-10-03"
+    },
+    {
+      "id": "cbee775c08028d91",
+      "museumId": "bunpaku",
+      "title": "Kyoto Art for Tomorrow 2027 ―京都府新鋭選抜展―",
+      "start": "2027-01-23",
+      "end": "2027-02-07",
+      "url": "https://www.bunpaku.or.jp/exhi_special_post/20270123-0207/",
+      "verifiedAt": "2026-11-30"
     },
     {
       "id": "ccc1f2b2db1f7441",
