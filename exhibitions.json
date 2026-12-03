@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-04",
   "museums": [
     {
       "id": "kyohaku",
@@ -570,6 +570,15 @@
       "end": "2027-12-12",
       "url": "https://kyotocity-kyocera.museum/exhibition/20271002-20271212",
       "verifiedAt": "2026-09-14"
+    },
+    {
+      "id": "4fced4932a770146",
+      "museumId": "kyocera",
+      "title": "森本啓太:寄せては返す Closer, Further, Again",
+      "start": "2027-04-24",
+      "end": "2027-05-30",
+      "url": "https://kyotocity-kyocera.museum/exhibition/20270424-20270530",
+      "verifiedAt": "2026-12-04"
     },
     {
       "id": "6792b4e8d6dca13c",
