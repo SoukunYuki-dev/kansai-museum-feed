@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-07",
   "museums": [
     {
       "id": "kyohaku",
@@ -615,6 +615,15 @@
       "end": "2027-03-22",
       "url": "https://nakka-art.jp/exhibition-post/paving-the-way100/",
       "verifiedAt": "2026-10-02"
+    },
+    {
+      "id": "774482915fa1bd4d",
+      "museumId": "nakka",
+      "title": "テート美術館 ターナー展 ——崇高の絵画、現代美術との対話",
+      "start": "2027-03-13",
+      "end": "2027-06-27",
+      "url": "https://nakka-art.jp/exhibition-post/turner2027/",
+      "verifiedAt": "2026-12-07"
     },
     {
       "id": "ef2e4d15dc7fee29",
