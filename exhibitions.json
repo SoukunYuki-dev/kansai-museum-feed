@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "museums": [
     {
       "id": "kyohaku",
@@ -230,6 +230,15 @@
       "verifiedAt": "2026-10-06"
     },
     {
+      "id": "f7f9ccdfe8d60314",
+      "museumId": "kyohaku",
+      "title": "京都国立博物館開館130周年記念 特別展 文化財修理の現在地",
+      "start": "2027-08-10",
+      "end": "2027-09-12",
+      "url": "https://www.kyohaku.go.jp/jp/exhibitions/special/2027_conservation/",
+      "verifiedAt": "2026-12-08"
+    },
+    {
       "id": "d8f54e8cc4b55712",
       "museumId": "narahaku",
       "title": "第78回 正倉院展",
@@ -291,6 +300,15 @@
       "end": "2027-09-26",
       "url": "https://www.osaka-art-museum.jp/special_exhibition/cincinnati",
       "verifiedAt": "2026-10-09"
+    },
+    {
+      "id": "8a1539e4070748ef",
+      "museumId": "osakaart",
+      "title": "ミュシャ・トラスト所蔵 特別展「ミュシャ-祈りとヴィジョン 知られざる〈スラヴ叙事詩〉への軌跡」",
+      "start": "2027-10-16",
+      "end": "2028-01-23",
+      "url": "https://www.osaka-art-museum.jp/special_exhibition/mucha",
+      "verifiedAt": "2026-12-08"
     },
     {
       "id": "ba260a45643f9574",
