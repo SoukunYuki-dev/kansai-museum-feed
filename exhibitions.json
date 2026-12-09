@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "museums": [
     {
       "id": "kyohaku",
@@ -304,11 +304,11 @@
     {
       "id": "8a1539e4070748ef",
       "museumId": "osakaart",
-      "title": "ミュシャ・トラスト所蔵 特別展「ミュシャ-祈りとヴィジョン 知られざる〈スラヴ叙事詩〉への軌跡」",
+      "title": "ミュシャ・トラスト所蔵 特別展「ミュシャ-祈りとヴィジョン」知られざる〈スラヴ叙事詩〉への軌跡",
       "start": "2027-10-16",
       "end": "2028-01-23",
       "url": "https://www.osaka-art-museum.jp/special_exhibition/mucha",
-      "verifiedAt": "2026-12-08"
+      "verifiedAt": "2026-12-09"
     },
     {
       "id": "ba260a45643f9574",
