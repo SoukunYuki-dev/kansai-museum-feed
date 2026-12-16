@@ -28,7 +28,7 @@ class FeedTests(unittest.TestCase):
         )
 
     def test_source_ca_file_is_used_for_collection(self):
-        html='<section><h2>企画展 新しい展示</h2><p>2026年9月10日～2026年12月15日</p><a href="/ai1ec_event/69812">企画展 新しい展示</a></section>'
+        html='<section><h2>企画展 新しい展示</h2><p>2099年9月10日～2099年12月15日</p><a href="/ai1ec_event/69812">企画展 新しい展示</a></section>'
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); feed=root/"feed.json"; sources=root/"sources.json"; report=root/"report.json"
             cert=Path(__file__).parents[1]/"certs"/"nii-odca4g8rsa-pem.cer"
