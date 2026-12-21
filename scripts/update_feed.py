@@ -38,6 +38,7 @@ def validate(feed):
 def _identity(entry): return entry["museumId"],entry["url"],entry["start"]
 def _title_key(title): return " ".join(unicodedata.normalize("NFKC",title).casefold().split())
 def clean_title(title,museum_id):
+    if museum_id=="bunpaku": title=title.replace("復興祈念不滅の力","復興祈念 不滅の力")
     if museum_id=="kyocera": title=re.sub(r"\s+会場\[.*\]\s*$","",title)
     if museum_id=="bunpaku": title=re.sub(r"\s+\([月火水木金土日・祝休]+\)\s+[0-9・]+階展示室\s*$","",title)
     if museum_id=="osakaart": title=re.sub(r"\s+特別展\s*$","",title)
@@ -59,17 +60,21 @@ def _match_all(prior_entries,entries):
     assign_unique(lambda entry:entry["url"])
     assign_unique(lambda entry:(_title_key(entry["title"]),entry["start"]))
     return matches
-def publish(previous,results,enabled,checked,retention_days=30):
+def publish(previous,results,enabled,checked,retention_days=30,missing_active=None):
     output=copy.deepcopy(previous); museums={m["id"]:m for m in output["museums"]}; existing=output["exhibitions"]; changed=False
     if set(enabled)-set(museums): raise ValueError("unknown enabled museum")
     museum_order={m["id"]:index for index,m in enumerate(output["museums"])}
     for museum_id in sorted(enabled,key=lambda mid:museum_order[mid]):
         entries=results.get(museum_id)
-        if not entries: continue
+        entries=entries or []
         if len(entries)>50 or any(e["museumId"]!=museum_id for e in entries): raise ValueError("suspicious source result")
         old=[e for e in existing if e["museumId"]==museum_id]; replacements={}; additions=[]
         prepared=[{**entry,"title":clean_title(entry["title"],museum_id)} for entry in entries]
         matches=_match_all(old,prepared)
+        if missing_active is not None:
+            matched={e["id"] for e in matches.values()}
+            missing_active[museum_id]=[e for e in old if e["end"]>=checked and e["id"] not in matched]
+        if not entries: continue
         for index,entry in enumerate(prepared):
             prior=matches.get(index)
             if prior:
@@ -111,7 +116,16 @@ def main():
             results[source["id"]]=[]; report.append({"museumId":source["id"],"status":"error","error":type(error).__name__,"errorDetail":str(error)[:240],"count":0,"autoPublish":bool(source.get("autoPublish"))})
         time.sleep(1)
     report_path=Path(args.report); _write_json(report_path,report)
-    output,changed=publish(previous,results,enabled,checked)
+    missing_active={}
+    output,changed=publish(previous,results,enabled,checked,missing_active=missing_active)
+    for row in report:
+        mid=row["museumId"]
+        missing=missing_active.get(mid)
+        if missing:
+            row["missingActive"]=missing
+            if row["status"]=="obtained": row["status"]="partial"
+            print(f"::warning::Missing active exhibitions: {mid} ({len(missing)})")
+    _write_json(report_path,report)
     if changed: _write_json(feed_path,output)
     if enabled and not any(results.get(mid) for mid in enabled): raise RuntimeError("all enabled sources failed; feed retained")
 if __name__=="__main__": main()
