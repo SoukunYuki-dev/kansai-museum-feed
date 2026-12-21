@@ -10,6 +10,27 @@ from update_feed import clean_title, publish, validate
 def seed():
     return {"schemaVersion":1,"updatedAt":"2026-09-02","museums":[{"id":"minpaku","name":"国立民族学博物館","region":"大阪","genre":"民族学","priority":90,"url":"https://www.minpaku.ac.jp/","state":"manual"}],"exhibitions":[{"id":"old","museumId":"minpaku","title":"旧題","start":"2026-09-10","end":"2026-12-15","url":"https://www.minpaku.ac.jp/ai1ec_event/69812","verifiedAt":"2026-09-02"}]}
 class FeedTests(unittest.TestCase):
+    def test_missing_active_excludes_ended(self):
+        feed=seed()
+        fresh={**feed["exhibitions"][0],"url":"https://www.minpaku.ac.jp/ai1ec_event/123","title":"別の展示","id":"new"}
+        for day,count in [("2026-12-15",1),("2026-12-16",0)]:
+            missing={}
+            output,_=publish(feed,{"minpaku":[fresh]},["minpaku"],day,missing_active=missing)
+            self.assertEqual(len(missing["minpaku"]),count)
+            self.assertEqual(len(output["exhibitions"]),2)
+
+    def test_collection_in_titles(self):
+        sources={s["id"]:s for s in collector.load_sources(Path(__file__).parents[1]/"config/sources.json")}
+        for mid,path,title in [
+            ("nakka","/exhibition-post/example/","大英博物館日本美術コレクション 百花繚乱"),
+            ("osakaart","/special_exhibition/example","躍動する明代の書－台北・何創時コレクションの至宝"),
+            ("minpaku","/ai1ec_event/69812","企画展 トレス海峡と日本 大島襄二写真コレクションから見た交流と歴史"),
+        ]:
+            html=f'<a href="{path}"><h2>{title}</h2>2026年9月10日～2026年12月15日</a>'
+            self.assertEqual(len(extract(html,sources[mid])),1,mid)
+            self.assertFalse(extract(html.replace(title,"企画展 コレクション展"),sources[mid]))
+        self.assertEqual(clean_title("復興祈念不滅の力","bunpaku"),"復興祈念 不滅の力")
+
     def test_custom_ca_context_keeps_verification_enabled(self):
         cert=Path(__file__).parents[1]/"certs"/"nii-odca4g8rsa-pem.cer"
         make_context=getattr(collector,"tls_context",lambda _cert: None)
