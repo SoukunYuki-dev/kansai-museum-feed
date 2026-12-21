@@ -96,6 +96,7 @@ def extract(html,source):
                 if source["id"]=="kobe":
                     if not re.search(r"(?:^|&)exhibition=\d+(?:&|$)",parsed.query): break
                     title=anchor.text()
+                    if re.fullmatch(r"詳細(?:ページ)?(?:はこちら|へ)?", "".join(title.split())): break
                     if len(title.strip())<3: node=node.parent; continue
                 title=RANGE.sub("",unicodedata.normalize("NFKC",title))
                 title=re.sub(r"開催中|開催予定|終了まで\d+日|チケット購入|\([^)]*\)\s*$","",title)

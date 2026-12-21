@@ -16,7 +16,7 @@ class FeedTests(unittest.TestCase):
             ("nmao",'<section>特別展<h2><a href="/events/event/20261201_stratified-languages/">コトバの重なる場所</a></h2>2026年12月1日（火）– 2027年3月14日（日）</section>',"コトバの重なる場所","2027-03-14"),
             ("momak",'<div><h3>ジュエリーは、誰を夢みる</h3>2026.10.24 sat. - 01.17 sun.<a href="/Japanese/?p=130297">Read More</a></div>',"ジュエリーは、誰を夢みる","2027-01-17"),
             ("harukas",'<a href="/exhibition/future/lucie_rie/">あべのハルカス美術館大阪市阿倍野区阿倍野筋1-1-43あべのハルカス16階 ルーシー・リー展 2026年12月26日（土）～ 2027年3月7日（日） December 26, 2026</a>',"ルーシー・リー展","2027-03-07"),
-            ("kobe",'<li><a href="/exhibition/detail?exhibition=397">大ゴッホ展 アルルの跳ね橋</a>2027年2月6日（土曜）～2027年5月30日（日曜）</li>',"大ゴッホ展 アルルの跳ね橋","2027-05-30"),
+            ("kobe",'<li><a href="/exhibition/detail?exhibition=397">大ゴッホ展 アルルの跳ね橋</a><a href="/exhibition/detail?exhibition=397">詳細ページへ</a>2027年2月6日（土曜）～2027年5月30日（日曜）</li>',"大ゴッホ展 アルルの跳ね橋","2027-05-30"),
         ]
         for mid,html,title,end in cases:
             with self.subTest(mid=mid):
