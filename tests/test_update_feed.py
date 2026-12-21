@@ -10,6 +10,20 @@ from update_feed import clean_title, publish, validate
 def seed():
     return {"schemaVersion":1,"updatedAt":"2026-09-02","museums":[{"id":"minpaku","name":"国立民族学博物館","region":"大阪","genre":"民族学","priority":90,"url":"https://www.minpaku.ac.jp/","state":"manual"}],"exhibitions":[{"id":"old","museumId":"minpaku","title":"旧題","start":"2026-09-10","end":"2026-12-15","url":"https://www.minpaku.ac.jp/ai1ec_event/69812","verifiedAt":"2026-09-02"}]}
 class FeedTests(unittest.TestCase):
+    def test_new_museum_lists(self):
+        sources={s["id"]:s for s in collector.load_sources(Path(__file__).parents[1]/"config/sources.json")}
+        cases=[
+            ("nmao",'<section>特別展<h2><a href="/events/event/20261201_stratified-languages/">コトバの重なる場所</a></h2>2026年12月1日（火）– 2027年3月14日（日）</section>',"コトバの重なる場所","2027-03-14"),
+            ("momak",'<div><h3>ジュエリーは、誰を夢みる</h3>2026.10.24 sat. - 01.17 sun.<a href="/Japanese/?p=130297">Read More</a></div>',"ジュエリーは、誰を夢みる","2027-01-17"),
+            ("harukas",'<a href="/exhibition/future/lucie_rie/">あべのハルカス美術館大阪市阿倍野区阿倍野筋1-1-43あべのハルカス16階 ルーシー・リー展 2026年12月26日（土）～ 2027年3月7日（日） December 26, 2026</a>',"ルーシー・リー展","2027-03-07"),
+            ("kobe",'<li><a href="/exhibition/detail?exhibition=397">大ゴッホ展 アルルの跳ね橋</a>2027年2月6日（土曜）～2027年5月30日（日曜）</li>',"大ゴッホ展 アルルの跳ね橋","2027-05-30"),
+        ]
+        for mid,html,title,end in cases:
+            with self.subTest(mid=mid):
+                rows=extract(html,sources[mid])
+                self.assertEqual([(r["title"],r["end"]) for r in rows],[(title,end)])
+        self.assertFalse(extract(cases[0][1].replace("特別展","コレクション展"),sources["nmao"]))
+
     def test_missing_active_excludes_ended(self):
         feed=seed()
         fresh={**feed["exhibitions"][0],"url":"https://www.minpaku.ac.jp/ai1ec_event/123","title":"別の展示","id":"new"}

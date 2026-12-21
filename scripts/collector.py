@@ -73,15 +73,34 @@ def extract(html,source):
         for _ in range(5):
             if not node or node.tag in ("body","html","root"): break
             text=" ".join(node.text().split()); period=_range(text)
+            if source["id"]=="momak":
+                text=re.sub(r"(?i)(?<=\d)\s*(?:mon|tue|wed|thu|fri|sat|sun)\.\s*-"," -",text)
+                period=_range(text)
             links={n.attrs.get("href") for n in node.walk() if n.tag=="a" and path_re.search(urlsplit(urljoin(source["url"],n.attrs.get("href",""))).path)}
-            if period and len(text)<700 and len(links)<=1:
-                if (source.get("require") and not re.search(source["require"],text)) or EXCLUDED.search(text): break
+            if period and len(text)<(2500 if source["id"]=="momak" else 700) and len(links)<=1:
+                if EXCLUDED.search(text): break
+                if source.get("require") and not re.search(source["require"],text):
+                    if source["id"]!="nmao": break
+                    node=node.parent
+                    continue
                 headings=[n.text() for n in node.walk() if n.tag in ("h2","h3","h4")]
                 title=" ".join(headings) if headings else anchor.text()
+                if source["id"]=="harukas":
+                    title=RANGE.split(unicodedata.normalize("NFKC",text),1)[0]
+                    title=re.sub(r"^.*?ハルカス\s*16階\s*","",title)
+                    if "阿倍野筋" in title or len(title)>140: break
+                if source["id"]=="momak":
+                    titles=[n.text() for n in node.walk() if n.tag=="h3"]
+                    if len(titles)!=1: node=node.parent; continue
+                    title=titles[0]
+                if source["id"]=="kobe":
+                    if not re.search(r"(?:^|&)exhibition=\d+(?:&|$)",parsed.query): break
+                    title=anchor.text()
+                    if len(title.strip())<3: node=node.parent; continue
                 title=RANGE.sub("",unicodedata.normalize("NFKC",title))
                 title=re.sub(r"開催中|開催予定|終了まで\d+日|チケット購入|\([^)]*\)\s*$","",title)
                 title=" ".join(title.split()).strip(" ·|-")
-                if len(title)>=3:
+                if len(title)>=3 and title!="Read More":
                     start,end=period; key=hashlib.sha256(f'{source["id"]}|{title}|{start}'.encode()).hexdigest()[:16]
                     found[key]={"id":key,"museumId":source["id"],"title":title,"start":start,"end":end,"url":url}
                 break
