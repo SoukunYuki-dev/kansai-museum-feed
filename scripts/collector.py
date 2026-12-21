@@ -7,7 +7,7 @@ from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_ope
 
 DATE=r"(?:(?P<{p}y>20\d{{2}})\s*[年./-]\s*)?(?P<{p}m>\d{{1,2}})\s*[月./-]\s*(?P<{p}d>\d{{1,2}})\s*日?"
 RANGE=re.compile(DATE.format(p="a")+r"\s*(?:\([^)]*\))?\s*[～〜~–—－-]\s*"+DATE.format(p="b"))
-EXCLUDED=re.compile(r"コレクション|常設展|名品ギャラリー|講演会|ワークショップ|公募展")
+EXCLUDED=re.compile(r"コレクション(?:展|展示|ルーム)|常設展|名品ギャラリー|講演会|ワークショップ|公募展")
 
 class Node:
     def __init__(self,tag="",attrs=None,parent=None): self.tag,self.attrs,self.parent,self.children=tag,dict(attrs or []),parent,[]
