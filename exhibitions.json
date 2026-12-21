@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-21",
   "museums": [
     {
       "id": "kyohaku",
@@ -271,8 +271,8 @@
       "title": "大英博物館日本美術コレクション 百花繚乱〜海を越えた江戸絵画",
       "start": "2026-10-31",
       "end": "2027-01-31",
-      "url": "https://nakka-art.jp/exhibition/held/",
-      "verifiedAt": "2026-09-02"
+      "url": "https://nakka-art.jp/exhibition-post/daiei-ten2026/",
+      "verifiedAt": "2026-12-21"
     },
     {
       "id": "242a76228aff74c1",
@@ -309,6 +309,15 @@
       "end": "2028-01-23",
       "url": "https://www.osaka-art-museum.jp/special_exhibition/mucha",
       "verifiedAt": "2026-12-09"
+    },
+    {
+      "id": "337e27a61b321ff9",
+      "museumId": "osakaart",
+      "title": "生誕160周年記念特別展「復活!武藤山治コレクション―国宝を見出した紡績王」",
+      "start": "2027-04-24",
+      "end": "2027-06-20",
+      "url": "https://www.osaka-art-museum.jp/special_exhibition/muto",
+      "verifiedAt": "2026-12-21"
     },
     {
       "id": "ba260a45643f9574",
@@ -358,11 +367,11 @@
     {
       "id": "c3cc5722e7956d9d",
       "museumId": "bunpaku",
-      "title": "令和6年能登半島地震復興祈念不滅の力 永井豪 -永井豪記念館リバイバル-",
+      "title": "令和6年能登半島地震復興祈念 不滅の力 永井豪 -永井豪記念館リバイバル-",
       "start": "2026-11-28",
       "end": "2027-01-11",
       "url": "https://www.bunpaku.or.jp/exhi_special_post/20261128-20270111/",
-      "verifiedAt": "2026-11-29"
+      "verifiedAt": "2026-12-21"
     },
     {
       "id": "d68b7d04abf1f510",
