@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "museums": [
     {
       "id": "kyohaku",
@@ -390,6 +390,15 @@
       "end": "2027-02-07",
       "url": "https://www.bunpaku.or.jp/exhi_special_post/20270123-0207/",
       "verifiedAt": "2026-11-30"
+    },
+    {
+      "id": "5f53518fc8d3ae4f",
+      "museumId": "bunpaku",
+      "title": "メダリスト展",
+      "start": "2027-02-20",
+      "end": "2027-04-11",
+      "url": "https://www.bunpaku.or.jp/exhi_special_post/20270220-0411/",
+      "verifiedAt": "2026-12-25"
     },
     {
       "id": "ccc1f2b2db1f7441",
